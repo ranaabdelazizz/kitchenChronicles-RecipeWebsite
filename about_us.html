@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The story, mission, and team behind Kitchen Chronicles.">
+  <title>Our Story | Kitchen Chronicles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kitchen Chronicles home">
+      <span class="brand-mark">K</span>
+      <span>Kitchen <b>Chronicles</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="user_page.html">Discover</a>
+      <a href="favourites.html">Saved recipes <span class="nav-count" data-saved-count hidden>0</span></a>
+      <a href="add_recipe.html">Share a recipe</a>
+      <a class="active" href="about_us.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <div data-account-area>
+        <a class="header-link" href="create_account.html">Join the table <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu"
+        aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="user_page.html">Discover recipes</a>
+    <a href="favourites.html">Saved recipes <span class="nav-count" data-saved-count hidden>0</span></a>
+    <a href="add_recipe.html">Share a recipe</a>
+    <a class="active" href="about_us.html">About us</a>
+    <a href="admin_page.html">Admin studio</a>
+    <a href="create_account.html" data-mobile-account>Join the table</a>
+  </nav>
+
+  <main class="page-shell">
+    <section class="about-hero">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> OUR STORY</span>
+        <h1>Where every dish tells <em>a story.</em></h1>
+        <p>Kitchen Chronicles started in a humble kitchen, fueled by a shared love for wholesome, homemade meals and the
+          joy of gathering around the table with people you care about.</p>
+      </div>
+      <div class="about-photo">
+        <img src="images/photo1.jpeg" alt="Fresh herbs, spices, and tomatoes arranged on a kitchen counter">
+      </div>
+    </section>
+
+    <section class="about-grid" aria-label="Story and mission">
+      <article class="about-card">
+        <span class="eyebrow">HOW IT BEGAN</span>
+        <h2>From simple beginnings</h2>
+        <p>From quick weeknight pastas to slow-simmered Sunday pots, our journey is defined by approachable ingredients,
+          clear steps, and celebrating the simple pleasures of home cooking.</p>
+      </article>
+      <article class="about-card">
+        <span class="eyebrow">OUR MISSION</span>
+        <h2>Cooking without the guesswork</h2>
+        <p>We want to inspire and empower everyday cooks with easy-to-follow recipes, flexible serving sizes, and
+          practical kitchen tips—without clutter or complicated jargon.</p>
+      </article>
+    </section>
+
+
+
+    <section class="contact-band">
+      <div>
+        <span class="eyebrow">SAY HELLO</span>
+        <h2>Questions, ideas, or a recipe to share?</h2>
+        <p>Reach out anytime—or contribute a recipe directly to the collection.</p>
+      </div>
+      <div class="contact-links">
+        <a class="button button-outline" href="mailto:kitchenchronicles@gmail.com">kitchenchronicles@gmail.com</a>
+        <a class="button button-dark" href="add_recipe.html">Share a recipe →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html">
+      <span class="brand-mark">K</span>
+      <span>Kitchen <b>Chronicles</b></span>
+    </a>
+    <span>Good food is better when shared.</span>
+    <div class="footer-links">
+      <a href="user_page.html">Discover</a>
+      <a href="favourites.html">Saved</a>
+      <a href="add_recipe.html">Add recipe</a>
+      <a href="admin_page.html">Admin</a>
+      <a href="about_us.html">Our story</a>
+    </div>
+  </footer>
+
+  <script src="js/recipes-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+
+</html>

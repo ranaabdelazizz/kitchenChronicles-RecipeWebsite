@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share a new recipe or edit an existing one in Kitchen Chronicles.">
+  <title>Share a Recipe | Kitchen Chronicles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Kitchen Chronicles home">
+      <span class="brand-mark">K</span>
+      <span>Kitchen <b>Chronicles</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="user_page.html">Discover</a>
+      <a href="favourites.html">Saved recipes <span class="nav-count" data-saved-count hidden>0</span></a>
+      <a class="active" href="add_recipe.html">Share a recipe</a>
+      <a href="about_us.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <div data-account-area>
+        <a class="header-link" href="create_account.html">Join the table <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="user_page.html">Discover recipes</a>
+    <a href="favourites.html">Saved recipes <span class="nav-count" data-saved-count hidden>0</span></a>
+    <a class="active" href="add_recipe.html">Share a recipe</a>
+    <a href="about_us.html">About us</a>
+    <a href="admin_page.html">Admin studio</a>
+    <a href="create_account.html" data-mobile-account>Join the table</a>
+  </nav>
+
+  <main class="form-shell">
+    <section class="form-card">
+      <div class="form-card-header">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> RECIPE STUDIO</span>
+        <h1 id="form-heading">Share a <em>favorite recipe.</em></h1>
+        <p id="form-subheading">Add a dish to the Kitchen Chronicles collection. It appears immediately in Discover and can be edited anytime.</p>
+      </div>
+
+      <p id="recipe-form-error" class="form-error" hidden role="alert"></p>
+
+      <form id="recipe-form" novalidate>
+        <div class="form-grid">
+          <div class="field is-full">
+            <label for="recipe_name">Recipe title</label>
+            <input type="text" id="recipe_name" placeholder="e.g. Garlic Butter Herb Pasta" required>
+          </div>
+
+          <div class="field">
+            <label for="recipe_category">Category</label>
+            <select id="recipe_category">
+              <option value="Comfort food">Comfort food</option>
+              <option value="Weeknight">Weeknight</option>
+              <option value="Fresh & Light">Fresh &amp; Light</option>
+              <option value="Sweet & Baking">Sweet &amp; Baking</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="recipe_cuisine">Cuisine / Style</label>
+            <input type="text" id="recipe_cuisine" placeholder="e.g. Mediterranean" value="Homemade">
+          </div>
+
+          <div class="field">
+            <label for="recipe_time">Prep &amp; cook time (minutes)</label>
+            <input type="number" id="recipe_time" min="5" max="480" value="30" required>
+          </div>
+
+          <div class="field">
+            <label for="recipe_servings">Servings</label>
+            <input type="number" id="recipe_servings" min="1" max="24" value="4" required>
+          </div>
+
+          <div class="field">
+            <label for="recipe_difficulty">Difficulty</label>
+            <select id="recipe_difficulty">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Weekend Project">Weekend Project</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="recipe_image_preset">Photo preset</label>
+            <select id="recipe_image_preset"></select>
+          </div>
+
+          <div class="field is-full">
+            <label for="recipe_summary">Short description</label>
+            <textarea id="recipe_summary" rows="2" placeholder="One or two inviting sentences describing the dish..." required></textarea>
+          </div>
+
+          <div class="field is-full">
+            <label for="recipe_ingredients">Ingredients (one per line)</label>
+            <textarea id="recipe_ingredients" rows="6" placeholder="400 g Spaghetti&#10;2 tbsp Olive oil&#10;3 cloves Garlic, minced&#10;Salt and black pepper, to taste" required></textarea>
+            <span class="field-hint">Tip: Start with a number and unit (like <code>400 g Spaghetti</code>) so serving scaling works automatically.</span>
+          </div>
+
+          <div class="field is-full">
+            <label for="recipe_steps">Method steps (one step per line)</label>
+            <textarea id="recipe_steps" rows="6" placeholder="Boil salted water and cook pasta until al dente.&#10;Warm olive oil and gently toast garlic for 1 minute.&#10;Toss pasta with sauce and serve warm." required></textarea>
+          </div>
+
+          <div class="field is-full">
+            <label for="recipe_tip">Chef's tip (optional)</label>
+            <input type="text" id="recipe_tip" placeholder="e.g. Save a splash of pasta water to bring the sauce together.">
+          </div>
+        </div>
+
+        <div class="hero-cta-row" style="margin-top: 8px;">
+          <button id="submit-recipe-btn" class="button button-dark" type="submit">Publish recipe →</button>
+          <a class="button button-ghost" href="user_page.html">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html">
+      <span class="brand-mark">K</span>
+      <span>Kitchen <b>Chronicles</b></span>
+    </a>
+    <span>Good food is better when shared.</span>
+    <div class="footer-links">
+      <a href="user_page.html">Discover</a>
+      <a href="favourites.html">Saved</a>
+      <a href="add_recipe.html">Add recipe</a>
+      <a href="admin_page.html">Admin</a>
+      <a href="about_us.html">Our story</a>
+    </div>
+  </footer>
+
+  <script src="js/recipes-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/add-recipe.js"></script>
+</body>
+</html>
